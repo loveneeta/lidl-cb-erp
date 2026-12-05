@@ -5,8 +5,8 @@
   "scripts": {
     "postinstall": "prisma generate",
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "build:vercel": "esbuild src/index.ts --bundle --platform=node --target=node20 --outfile=dist/index.js && node -e \"const fs=require('fs'),p=require('path'); for(const f of fs.readdirSync('node_modules/.prisma/client')){ if(f.endsWith('.node')||f==='schema.prisma') fs.copyFileSync(p.join('node_modules/.prisma/client',f), p.join('dist',f)); }\"",
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node20 --outfile=dist/index.js && node -e \"const fs=require('fs'),p=require('path'); for(const f of fs.readdirSync('node_modules/.prisma/client')){ if(f.endsWith('.node')||f==='schema.prisma') fs.copyFileSync(p.join('node_modules/.prisma/client',f), p.join('dist',f)); }\"",
     "start": "node dist/server.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",

@@ -4,9 +4,8 @@
     "backend": {
       "root": "backend",
       "framework": "express",
-      "entrypoint": "dist/index.js",
-      "installCommand": "npm install --include=dev",
-      "buildCommand": "npm run build:vercel"
+      "entrypoint": "src/index.ts",
+      "installCommand": "npm install --include=dev"
     },
     "frontend": {
       "root": "frontend",
