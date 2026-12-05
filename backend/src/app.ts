@@ -19,6 +19,7 @@ import { dashboardRouter } from './modules/dashboard/dashboard.routes';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
   const allowedOrigins = new Set(
     env.CORS_ORIGIN.split(',')

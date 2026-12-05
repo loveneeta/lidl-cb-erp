@@ -16,8 +16,9 @@ const envSchema = z.object({
 const parsed = envSchema.safeParse(process.env);
 
 if (!parsed.success) {
+  const missing = Object.keys(parsed.error.flatten().fieldErrors).join(', ');
   console.error('Invalid environment configuration:', parsed.error.flatten().fieldErrors);
-  process.exit(1);
+  throw new Error(`Invalid environment configuration (${missing})`);
 }
 
 export const env = parsed.data;
