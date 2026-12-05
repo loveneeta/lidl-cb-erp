@@ -5,11 +5,12 @@
       "root": "backend",
       "framework": "express",
       "entrypoint": "src/index.ts",
-      "buildCommand": "npx prisma generate && npm run build"
+      "installCommand": "npm install"
     },
     "frontend": {
       "root": "frontend",
       "framework": "vite",
+      "installCommand": "npm install",
       "buildCommand": "npm run build",
       "outputDirectory": "dist"
     }
