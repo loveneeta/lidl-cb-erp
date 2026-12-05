@@ -1,5 +1,6 @@
 import { OrderStatus, Prisma, RecommendationSeverity, TransferStatus } from '@prisma/client';
 import { prisma } from '../../config/prisma';
+import { sendTelegramAlert } from '../notifications/telegram.service';
 
 function addUtcDays(base: Date, days: number): Date {
   const d = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate()));
@@ -258,7 +259,7 @@ export async function runPredictiveForecast(
     }
   }
 
-  return prisma.$transaction(async (tx) => {
+  const savedRun = await prisma.$transaction(async (tx) => {
     const run = await tx.forecastRun.create({
       data: {
         triggeredByEvent,
@@ -305,4 +306,17 @@ export async function runPredictiveForecast(
       },
     });
   });
+
+  const criticalAlerts = recommendationRows.filter(
+    (r) => r.type === 'BOTTLENECK_ALERT' || r.type === 'DEADLINE_RISK'
+  );
+  if (criticalAlerts.length > 0) {
+    const summary = criticalAlerts
+      .slice(0, 5)
+      .map((a) => `• ${a.message}`)
+      .join('\n');
+    void sendTelegramAlert(`LIDL CB Predictive Alerts (${triggeredByEvent}):\n${summary}`);
+  }
+
+  return savedRun;
 }

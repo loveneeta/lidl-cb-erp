@@ -10,6 +10,7 @@ import {
   createTransferRequest,
   rejectTransferRequest,
 } from './transfers.service';
+import { sendTelegramAlert } from '../notifications/telegram.service';
 
 export const transfersRouter = Router();
 
@@ -65,6 +66,9 @@ transfersRouter.post(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const transfer = await createTransferRequest(req.body, req.user!.id);
+      void sendTelegramAlert(
+        `LIDL CB Transfer Pending Approval: ${transfer.transferNumber} (${transfer.batch.batchNumber}) — ${transfer.requestedQty} pcs from ${transfer.fromDepartment.code} to ${transfer.toDepartment.code}`
+      );
       res.status(201).json({ success: true, data: transfer });
     } catch (err) {
       next(err);
